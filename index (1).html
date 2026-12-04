@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Мемы 8 «А»</title>
+<style>
+:root{--bg:#f1f4ff;--cd:#fff;--tx:#161a2e;--mu:#667090;--ac:#2f4bff;--ok:#12995a;--no:#d6453a;--bd:#dde3f7;--sh:0 2px 10px #2f4bff14}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1220;--cd:#192037;--tx:#eef1ff;--mu:#9aa4c8;--ac:#8196ff;--ok:#4cdc9b;--no:#ff7d6e;--bd:#2b3556;--sh:none}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.w{max-width:960px;margin:auto;padding:14px}
+h1{margin:.3em 0 .1em;font-size:1.8rem;line-height:1.15}
+.sub,.m{color:var(--mu)}.m{font-size:.82rem}
+.hero{width:100%;border-radius:18px;display:block;margin-top:12px;box-shadow:var(--sh)}
+.cap{color:var(--mu);font-size:.9rem;text-align:center;margin:6px 0 10px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+input,select,textarea,button{font:inherit;color:var(--tx);background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:10px 12px}
+.bar input{flex:1;min-width:140px}
+button{cursor:pointer}
+.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px;margin-top:8px}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:16px;overflow:hidden;box-shadow:var(--sh)}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block;cursor:pointer}
+.cb{padding:8px 10px 10px}.cb button{width:100%;margin-top:8px;padding:7px}
+.t{font-weight:700}.ok{color:var(--ok)}.no{color:var(--no)}
+.md{position:fixed;inset:0;background:#000b;display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.sh{background:var(--cd);width:100%;max-width:640px;max-height:92%;overflow:auto;border-radius:20px 20px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
+.sh img{width:100%;border-radius:12px;cursor:zoom-in}
+.sh h2{margin:12px 0 2px}.desc{white-space:pre-wrap;font-size:1.05rem}
+.tabs{display:flex;gap:8px}.tabs button{flex:1}
+.z{position:fixed;inset:0;background:#000;z-index:10;display:flex;align-items:center;justify-content:center}
+.z img{max-width:100%;max-height:100%}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.rt{background:none;border:none;color:var(--no);padding:8px 2px;margin-top:8px;font-size:.9rem;white-space:nowrap}
+.red{background:#d6453a;color:#fff;border-color:#d6453a;font-weight:700;white-space:nowrap;margin-top:10px}
+.ban{display:flex;gap:10px;justify-content:space-between;align-items:center;background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-top:10px}
+.ban.ok{border-color:var(--ok);color:var(--tx)}.ban.no{border-color:var(--no);color:var(--tx)}
+.sh label{display:block;margin:12px 0 4px;color:var(--mu);font-size:.9rem}
+.sh input,.sh select,.sh textarea{width:100%}.sh textarea{min-height:130px;resize:vertical}
+.cm{border:1px solid var(--bd);border-radius:12px;padding:8px 10px;margin-top:8px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:20px;z-index:20}
+</style>
+</head>
+<body>
+<div class="w" id="app"></div>
+<script>
+const DB='https://firego-d701f-default-rtdb.firebaseio.com',$=s=>document.querySelector(s);
+const h=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(v===false||v==null)continue;n==='class'?e.className=v:n.startsWith('on')?e.addEventListener(n.slice(2),v):n==='text'?e.textContent=v:e.setAttribute(n,v)}e.append(...k.flat().filter(x=>x));return e};
+const S={c:{},m:[],mine:[],q:'',f:'all',s:'new',raw:'',err:''};
+const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
+const vid=ls('vid')||Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>(b%36).toString(36)).join('');ls('vid',vid);
+const T={'Жалоба':['Ваша жалоба','a'],'Рекомендация':['Ваша рекомендация','a'],'Идея для мема':['Ваша идея','a'],'Вопрос':['Ваш вопрос','m'],'Другое':['Ваше обращение','o']};
+const V={a:['принята','отклонена'],o:['принято','отклонено'],m:['принят','отклонён']};
+const STX={new:'⏳ на рассмотрении',accepted:'✅ принято',rejected:'❌ отклонено'};
+const seen=()=>ls('seen')||{};
+function toast(t,ms=2500){const e=h('div',{class:'toast',text:t});document.body.append(e);setTimeout(()=>e.remove(),ms)}
+const fmt=d=>d?new Date(d+'T00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}):'дата неизвестна';
+async function load(first){
+ try{
+  const[c,m,k]=await Promise.all(['/config','/memes','/complaints/'+vid].map(p=>fetch(DB+p+'.json').then(r=>r.json())));
+  for(const x of[c,m,k])if(x&&x.error)throw Error(x.error);
+  const raw=JSON.stringify([c,m,k]);if(raw===S.raw)return;
+  S.raw=raw;S.c=c||{};S.mine=Object.entries(k||{}).map(([id,v])=>({id,...v})).sort((a,b)=>b.created-a.created);S.m=Object.entries(m||{}).map(([id,v])=>({id,...v}));S.err='';draw();
+ }catch(e){if(first||!S.raw){S.err='Не удалось загрузить мемы: '+e.message;draw()}}
+}
+function list(){
+ const q=S.q.toLowerCase();
+ return S.m.filter(m=>S.f=='all'||(S.f=='on')==!!m.actual).filter(m=>((m.title||'')+' '+(m.desc||'')).toLowerCase().includes(q))
+  .sort((a,b)=>S.s=='az'?(a.title||'').localeCompare(b.title||'','ru'):S.s=='old'?(a.date||'').localeCompare(b.date||''):(b.date||'').localeCompare(a.date||''));
+}
+function draw(){
+ const c=S.c;
+ $('#app').replaceChildren(
+  h('div',{class:'top'},h('div',{},h('h1',{text:c.title||'Мемы 8 «А»'}),c.subtitle?h('div',{class:'sub',text:c.subtitle}):null),
+   h('button',{class:'rt',text:'Жалоба',onclick:()=>complain('new')})),
+  ...S.mine.filter(x=>x.status&&x.status!='new'&&seen()[x.id]!==x.status).map(banner),
+  c.photo?h('img',{class:'hero',src:c.photo,alt:'Фото класса'}):null,
+  c.photo&&c.caption?h('div',{class:'cap',text:c.caption}):null,
+  S.err?h('p',{class:'no',text:S.err+'. Проверьте правила Realtime Database: .read должен быть true.'}):null,
+  h('div',{class:'bar'},
+   h('input',{type:'search',placeholder:'Поиск по мемам',value:S.q,oninput:e=>{S.q=e.target.value;grid()}}),
+   ...[['all','Все'],['on','Актуальные'],['off','Устарели']].map(([k,t])=>h('button',{class:S.f==k?'on':'',text:t,onclick:()=>{S.f=k;draw()}})),
+   h('select',{onchange:e=>{S.s=e.target.value;grid()}},...[['new','Сначала новые'],['old','Сначала старые'],['az','По алфавиту']].map(([k,t])=>h('option',{value:k,selected:S.s==k,text:t}))),
+   h('button',{text:'🎲 Случайный',onclick:()=>{const l=list();if(l.length)open(l[Math.floor(Math.random()*l.length)],'look')}})),
+  h('div',{id:'cnt',class:'m'}),h('div',{id:'grid',class:'grid'}));
+ grid();
+}
+function grid(){
+ const l=list();
+ $('#cnt').textContent=!S.raw?'Загрузка…':!S.m.length?'Пока мемов нет — скоро появятся.':l.length?'Найдено: '+l.length:'Ничего не найдено';
+ $('#grid').replaceChildren(...l.map(card));
+}
+const card=m=>h('div',{class:'card'},
+ h('img',{src:m.img,alt:m.title||'мем',loading:'lazy',onclick:()=>open(m,'look')}),
+ h('div',{class:'cb'},h('div',{class:'t',text:m.title}),h('div',{class:'m',text:fmt(m.date)}),
+  h('div',{class:'m '+(m.actual?'ok':'no'),text:m.actual?'● актуален':'● устарел'}),
+  h('button',{text:'📖 Читать',onclick:()=>open(m,'read')})));
+function zoom(src){document.body.append(h('div',{class:'z',onclick:e=>e.currentTarget.remove()},h('img',{src})))}
+function open(m,tab){
+ const md=h('div',{class:'md',onclick:e=>e.target===md&&md.remove()}),body=h('div');
+ const tb=[['look','🖼 Смотреть'],['read','📖 Читать']].map(([k,t])=>[k,h('button',{text:t,onclick:()=>show(k)})]);
+ const show=t=>{
+  tb.forEach(([k,b])=>b.classList.toggle('on',k==t));
+  body.replaceChildren(t=='look'?h('img',{src:m.img,alt:m.title||'мем',onclick:()=>zoom(m.img)}):h('p',{class:'desc',text:m.desc||'Описания пока нет.'}));
+ };
+ md.append(h('div',{class:'sh'},h('div',{class:'tabs'},...tb.map(x=>x[1])),h('h2',{text:m.title}),
+  h('div',{class:'m',text:fmt(m.date)+' · '+(m.actual?'актуален':'устарел')}),body,
+  h('button',{text:'Закрыть',style:'width:100%;margin-top:12px',onclick:()=>md.remove()})));
+ document.body.append(md);show(tab);
+}
+function banner(x){
+ const ok=x.status=='accepted',[w,g]=T[x.type]||T['Другое'];
+ return h('div',{class:'ban '+(ok?'ok':'no')},
+  h('div',{},h('b',{text:w+' '+V[g][ok?0:1]+(ok?' ✅':' ❌')}),
+   h('div',{class:'m',text:'«'+x.text.slice(0,50)+(x.text.length>50?'…':'')+'»'+(x.reply?' — ответ: '+x.reply:'')})),
+  h('button',{text:'OK',onclick:()=>{const s=seen();s[x.id]=x.status;ls('seen',s);draw()}}));
+}
+async function send(F){
+ const d={name:F.name.trim().slice(0,40),type:F.type,text:F.text.trim().slice(0,1500),status:'new',created:Date.now()};
+ const r=await fetch(DB+'/complaints/'+vid+'.json',{method:'POST',body:JSON.stringify(d)}).then(r=>r.json());
+ if(!r||r.error||!r.name)throw Error(r&&r.error||'ошибка базы');
+}
+function complain(tab){
+ const md=h('div',{class:'md',onclick:e=>e.target===md&&md.remove()}),body=h('div');
+ const tb=[['new','✍️ Написать'],['mine','📋 Мои обращения']].map(([k,t])=>[k,h('button',{text:t,onclick:()=>show(k)})]);
+ const show=t=>{
+  tb.forEach(([k,b])=>b.classList.toggle('on',k==t));
+  if(t=='mine'){const s=seen();S.mine.forEach(x=>{if(x.status&&x.status!='new')s[x.id]=x.status});ls('seen',s);draw()}
+  body.replaceChildren(t=='new'?form():mine());
+ };
+ const mine=()=>h('div',{},...(S.mine.length?S.mine.map(x=>h('div',{class:'cm'},
+  h('div',{class:'t',text:x.type+' · '+STX[x.status||'new']}),h('div',{class:'m',text:new Date(x.created).toLocaleString('ru-RU')}),
+  h('div',{class:'desc',text:x.text}),x.reply?h('div',{class:'t',text:'Ответ: '+x.reply}):null)):[h('p',{class:'m',text:'Вы пока ничего не отправляли.'})]));
+ const form=()=>{
+  const F={name:ls('name')||'',type:'Жалоба',text:''};
+  const btn=h('button',{class:'red',style:'width:100%',text:'Отправить',onclick:async()=>{
+   if(!F.name.trim())return toast('Введите имя');
+   if(F.text.trim().length<5)return toast('Напишите текст обращения');
+   if(Date.now()-(ls('last')||0)<60000)return toast('Подождите минуту перед следующей отправкой');
+   btn.disabled=true;btn.textContent='Отправляю…';
+   try{await send(F);ls('name',F.name.trim());ls('last',Date.now());S.raw='';await load();show('mine');toast('Отправлено ✅')}
+   catch(e){toast('Не отправилось: '+e.message,4000)}
+   btn.disabled=false;btn.textContent='Отправить';
+  }});
+  return h('div',{},
+   h('label',{},'Ваше имя',h('input',{value:F.name,maxlength:'40',oninput:e=>F.name=e.target.value})),
+   h('label',{},'Тип обращения',h('select',{onchange:e=>F.type=e.target.value},...Object.keys(T).map(k=>h('option',{value:k,text:k})))),
+   h('label',{},'Текст',h('textarea',{maxlength:'1500',placeholder:'Опишите, что случилось или что предлагаете',oninput:e=>F.text=e.target.value})),
+   h('div',{style:'margin-top:12px'},btn));
+ };
+ md.append(h('div',{class:'sh'},h('div',{class:'tabs'},...tb.map(x=>x[1])),h('h2',{text:'Обратная связь'}),body,
+  h('button',{text:'Закрыть',style:'width:100%;margin-top:12px',onclick:()=>md.remove()})));
+ document.body.append(md);show(tab);
+}
+draw();load(true);
+setInterval(()=>{if(!document.hidden)load()},20000);
+</script>
+</body>
+</html>
