@@ -73,12 +73,12 @@ function list(){
 function draw(){
  const c=S.c;
  $('#app').replaceChildren(
-  h('div',{class:'top'},h('div',{},h('h1',{text:c.title||'Мемы 8 «А»'}),c.subtitle?h('div',{class:'sub',text:c.subtitle}):null),
+  h('div',{class:'top'},h('div',{},h('h1',{text:c.title||'Загрузка...'}),c.subtitle?h('div',{class:'sub',text:c.subtitle}):null),
    h('button',{class:'rt',text:'Жалоба',onclick:()=>complain('new')})),
   ...S.mine.filter(x=>x.status&&x.status!='new'&&seen()[x.id]!==x.status).map(banner),
   c.photo?h('img',{class:'hero',src:c.photo,alt:'Фото класса'}):null,
   c.photo&&c.caption?h('div',{class:'cap',text:c.caption}):null,
-  S.err?h('p',{class:'no',text:S.err+'. Проверьте правила Realtime Database: .read должен быть true.'}):null,
+  S.err?h('p',{class:'no',text:S.err+'. Ошибка! Возможно сервер выключен.'}):"",
   h('div',{class:'bar'},
    h('input',{type:'search',placeholder:'Поиск по мемам',value:S.q,oninput:e=>{S.q=e.target.value;grid()}}),
    ...[['all','Все'],['on','Актуальные'],['off','Устарели']].map(([k,t])=>h('button',{class:S.f==k?'on':'',text:t,onclick:()=>{S.f=k;draw()}})),
