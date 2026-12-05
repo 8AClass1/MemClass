@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<title>Virus mem</title>
+<style>
+:root{--r:#ff1a2b;--d:#120004;--k:1;--r2:color-mix(in srgb,var(--r) 40%,transparent);--r3:color-mix(in srgb,var(--r) 18%,transparent)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--d);color:#ffd7db;font:15px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow:hidden}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.bgc{position:fixed;inset:-50%;background:conic-gradient(var(--r3),transparent 25%,var(--r3) 50%,transparent 75%,var(--r3));animation:rot calc(40s*var(--k)) linear infinite}
+.bgr{position:fixed;inset:0;background:radial-gradient(circle at 50% 28%,var(--r2),transparent 62%),radial-gradient(circle,transparent 40%,#000 125%)}
+.sc{position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,#0004 0 1px,transparent 1px 3px)}
+#cv{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .5s;z-index:2}
+#fl{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:60}
+.bk{position:fixed;left:calc(12px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));z-index:10;color:var(--r);text-decoration:none;font-size:1.3rem}
+#st{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 14px 14px}
+.orb{position:relative;flex:none;width:min(44vw,170px);height:min(44vw,170px);margin-top:36px;display:grid;place-items:center}
+.ob{position:absolute;inset:0;border-radius:50%;border:2px solid transparent;border-top-color:var(--r);border-bottom-color:var(--r);animation:rot calc(6s*var(--k)) linear infinite;filter:drop-shadow(0 0 8px var(--r))}
+.ob:nth-child(2){inset:-16px;border:2px dashed var(--r2);animation-duration:calc(14s*var(--k));animation-direction:reverse}
+.ob:nth-child(3){inset:-34px;border:1px solid transparent;border-left-color:var(--r);border-right-color:var(--r);animation-duration:calc(9s*var(--k))}
+.ob:nth-child(4){inset:14px;border-top-color:#fff;border-bottom-color:transparent;opacity:.55;animation-duration:calc(3s*var(--k))}
+.tt{position:relative;text-align:center;font-weight:900;font-size:clamp(1.3rem,6.5vw,2rem);line-height:1.1;color:#fff;text-shadow:0 0 12px var(--r),0 0 34px var(--r);animation:pul 2.2s ease-in-out infinite}
+.tt::before,.tt::after{content:attr(data-t);position:absolute;left:0;top:0;width:100%;animation:gl 3s steps(1) infinite}
+.tt::before{color:#0ff;mix-blend-mode:screen;clip-path:inset(0 0 55% 0)}
+.tt::after{color:var(--r);clip-path:inset(55% 0 0 0);animation-delay:-1.5s}
+#con{flex:1;min-height:0;width:100%;max-width:680px;margin-top:30px;display:flex;flex-direction:column;background:#0b0002e8;border:1px solid var(--r);border-radius:14px;overflow:hidden;box-shadow:0 0 26px var(--r2),inset 0 0 30px var(--r3);animation:up .8s .1s both}
+.ch{display:flex;gap:6px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--r2);color:var(--r);font-size:.78rem}
+.ch i{width:10px;height:10px;border-radius:50%;background:var(--r);opacity:.8}.ch span{margin-left:6px}
+#log{flex:1;overflow:auto;padding:10px 12px;white-space:pre-wrap;word-break:break-word}
+#log div{animation:lin .2s}
+.p{color:#fff}.e{color:#ff7a86}.g{color:#7dff9a}.d{color:#ffa0a8}
+#chips{display:flex;gap:6px;overflow-x:auto;padding:6px 12px 0}
+#chips button{flex:none;font:inherit;font-size:.78rem;color:var(--r);background:var(--r3);border:1px solid var(--r2);border-radius:10px;padding:3px 9px}
+.ci{display:flex;gap:8px;align-items:center;padding:8px 12px;border-top:1px solid var(--r2);margin-top:6px}
+.ci b{color:var(--r);white-space:nowrap}
+#in{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:inherit;font-size:16px;padding:2px;caret-color:var(--r)}
+.shake #st{animation:shk .07s linear infinite}
+.glitch #st{animation:shk .12s steps(2) infinite}.glitch .tt::before,.glitch .tt::after{animation-duration:.25s}
+.inv{filter:invert(1) hue-rotate(180deg)}.rb{animation:hue 2s linear infinite}.bl #st{filter:blur(4px)}
+@keyframes rot{to{transform:rotate(360deg)}}
+@keyframes pul{50%{text-shadow:0 0 20px var(--r),0 0 60px var(--r)}}
+@keyframes gl{0%,88%,100%{transform:none}90%{transform:translateX(-6px)}94%{transform:translateX(6px) skewX(8deg)}}
+@keyframes shk{0%{transform:translate(4px,2px)}25%{transform:translate(-4px,-3px)}50%{transform:translate(3px,-4px)}75%{transform:translate(-3px,4px)}}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+@keyframes lin{from{opacity:0;transform:translateX(-6px)}}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+/* загрузка */
+#sp{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 38%,#5a0510,#120004 72%);transition:opacity .6s,visibility .6s}
+#sp.out{opacity:0;visibility:hidden;pointer-events:none}
+.sp-c{width:100%;max-width:360px;padding:24px;text-align:center}
+.sp-ring{position:relative;width:96px;height:96px;margin:0 auto 26px}
+.rg{position:absolute;inset:0;border-radius:50%;border:3px solid transparent;border-top-color:#ff1a2b;border-right-color:#ff1a2b55;animation:rot 1.2s linear infinite;filter:drop-shadow(0 0 6px #ff1a2b)}
+.rg2{inset:14px;border-top-color:#ff6a3d;border-right-color:#ff6a3d55;animation-duration:1.9s;animation-direction:reverse}
+.rg3{inset:28px;animation-duration:1.5s}
+.sp-t{font-size:1.9rem;font-weight:900;color:#fff;text-shadow:0 0 16px #ff1a2b;animation:up .6s .1s both}
+.sp-s{margin-top:8px;color:#ffa0a8;min-height:1.4em;animation:up .6s .25s both}
+.sp-e{margin-top:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.sp-e[hidden]{display:none}.sp-e p{width:100%;margin:0 0 4px;color:#ffa0a8;font-size:.9rem}
+.sp-e button{font:inherit;color:#fff;background:#2a0409;border:1px solid #ff1a2b;border-radius:12px;padding:10px 12px}
+.sp-e .pri{background:#ff1a2b}
+#sp.err .rg{animation-play-state:paused;border-top-color:#fff}
+#sp.err .sp-ring{animation:shk .4s 2}
+#sp.err .sp-s{color:#fff;font-weight:700}
+@media(prefers-reduced-motion:reduce){.rg{animation-duration:4s!important}}
+</style>
+</head>
+<body>
+<div id="sp" role="status" aria-live="polite">
+ <div class="sp-c">
+  <div class="sp-ring"><span class="rg"></span><span class="rg rg2"></span><span class="rg rg3"></span></div>
+  <div class="sp-t">Virus mem</div>
+  <div class="sp-s" id="sps">Загрузка вируса…</div>
+  <div class="sp-e" id="spe" hidden>
+   <p>Проверьте интернет и повторите попытку.</p>
+   <button class="pri" id="spr">🔄 Повторить</button><button id="spc">Продолжить</button>
+  </div>
+ </div>
+</div>
+<div class="bgc"></div><div class="bgr"></div><div class="sc"></div><canvas id="cv"></canvas><div id="fl"></div>
+<a class="bk" href="index.html" aria-label="Назад">←</a>
+<div id="st">
+ <div class="orb"><span class="ob"></span><span class="ob"></span><span class="ob"></span><span class="ob"></span><div class="tt" data-t="Virus mem">Virus mem</div></div>
+ <div id="con">
+  <div class="ch"><i></i><i></i><i></i><span>virus@8A — терминал</span></div>
+  <div id="log"></div><div id="chips"></div>
+  <div class="ci"><b>virus@8A:~$</b><input id="in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send"></div>
+ </div>
+</div>
+<script>
+const DB='https://firego-d701f-default-rtdb.firebaseio.com',$=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let CFG={},CMD={},ARGS=[],stop=false,busy=false,AC;
+const NM=/^[a-z0-9_-]{1,20}$/i,DEF='type Virus mem v1.0 запущен.\ntype Введи help — увидишь все команды.';
+const BI={
+ help:['список команд','help'],clear:['очистить экран','clear'],
+ about:['что это','print Virus mem — мемный «вирус» 8 «А». Абсолютно безвреден. Почти. 😈'],
+ date:['дата и время','print {date} {time}'],whoami:['кто я','print guest@8A'],
+ matrix:['дождь из символов','rain 7000'],glitch:['глюки','glitch 2500'],shake:['тряска','shake 900'],
+ boom:['взрыв','boom'],scan:['скан системы','scan'],rainbow:['радуга','rainbow 5000'],invert:['инверсия','invert 1500'],
+ hack:['взломать всё','print Подключение к 8 «А»…\nprogress Взлом 2500\nok Доступ получен ✅\nboom\nprint Шутка. Мы ничего не трогали.'],
+ theme:['цвет: theme blue|green|purple|pink|orange|cyan|#hex','color {1}'],spin:['скорость колец: spin 3','spin {1}'],
+ sudo:['попробуй','err Ты не root. Но ты милый 😈'],reboot:['перезагрузка','type Перезагрузка…\nflash\nclear\nboot'],
+ exit:['выйти на главный сайт','home']};
+const getC=n=>{n=(n||'').toLowerCase();return CMD[n]||(BI[n]&&{desc:BI[n][0],script:BI[n][1]})};
+const ph=t=>t.replace(/\{(\w+)\}/g,(m,k)=>{const o={time:new Date().toLocaleTimeString('ru-RU'),date:new Date().toLocaleDateString('ru-RU'),user:'guest',rand:Math.random()*100|0,args:ARGS.join(' ')};return k in o?o[k]:/^\d+$/.test(k)?(ARGS[k-1]||''):m});
+function out(t,c){const d=document.createElement('div');d.textContent=t;if(c)d.className=c;const l=$('#log');l.append(d);l.scrollTop=l.scrollHeight;return d}
+async function typ(t){const d=out('');for(const ch of t){if(stop)break;d.textContent+=ch;$('#log').scrollTop=1e9;await sleep(16)}}
+const lim=(v,a,b,df)=>Math.min(b,Math.max(a,+v||df));
+async function fx(c,ms){document.body.classList.add(c);await sleep(lim(ms,100,10000,1000));document.body.classList.remove(c)}
+const flash=(c)=>{const f=$('#fl');f.style.background=c||'#fff';f.animate([{opacity:.9},{opacity:0}],{duration:550});return sleep(250)};
+const beep=(f,ms)=>{try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=lim(f,80,2000,440);g.gain.value=.04;o.connect(g);g.connect(AC.destination);o.start();setTimeout(()=>o.stop(),lim(ms,30,1000,150))}catch{}};
+const setT=t=>{const e=$('.tt');e.textContent=t;e.dataset.t=t};
+function rain(ms){return new Promise(res=>{const c=$('#cv'),x=c.getContext('2d'),fs=16,s='01VIRUSМЕМ8А';c.width=innerWidth;c.height=innerHeight;x.clearRect(0,0,c.width,c.height);c.style.opacity=1;
+ const y=Array.from({length:Math.ceil(c.width/fs)},()=>Math.random()*-40),col=getComputedStyle(document.documentElement).getPropertyValue('--r'),t0=Date.now();
+ (function f(){if(stop||Date.now()-t0>ms){c.style.opacity=0;return res()}
+  x.fillStyle='#12000466';x.fillRect(0,0,c.width,c.height);x.fillStyle=col;x.font=fs+'px monospace';
+  y.forEach((v,i)=>{x.fillText(s[Math.random()*s.length|0],i*fs,v*fs);y[i]=v*fs>c.height&&Math.random()>.97?0:v+1});requestAnimationFrame(f)})()})}
+async function prog(l,ms){const d=out(''),n=24,t0=Date.now(),b=p=>{const k=Math.round(p*n);d.textContent=l+' ['+'█'.repeat(k)+'░'.repeat(n-k)+'] '+Math.round(p*100)+'%'};
+ while(Date.now()-t0<ms&&!stop){b((Date.now()-t0)/ms);await sleep(60)}b(1)}
+const COL={red:'#ff1a2b',blue:'#2f6bff',green:'#18e06a',purple:'#a25cff',pink:'#ff4fb8',orange:'#ff8a1a',cyan:'#14d8ff'};
+const pick=(a,k,v)=>{const c=COL[(a[0]||'').toLowerCase()]||(/^#[0-9a-f]{3,8}$/i.test(a[0]||'')?a[0]:'');if(c)document.documentElement.style.setProperty(k,c);else out('Цвета: red blue green purple pink orange cyan или #hex','e')};
+const F={
+ print:(a,r)=>out(ph(r)),echo:(a,r)=>out(ph(r)),err:(a,r)=>out(ph(r),'e'),ok:(a,r)=>out(ph(r),'g'),type:(a,r)=>typ(ph(r)),
+ wait:a=>sleep(lim(a[0],0,10000,500)),clear:()=>$('#log').replaceChildren(),
+ shake:a=>fx('shake',a[0]),glitch:a=>fx('glitch',a[0]),invert:a=>fx('inv',a[0]),rainbow:a=>fx('rb',a[0]),blur:a=>fx('bl',a[0]),
+ flash:a=>flash(a[0]),rain:a=>rain(lim(a[0],500,20000,5000)),color:a=>pick(a,'--r'),bg:a=>pick(a,'--d'),
+ title:(a,r)=>setT(r.slice(0,30)||'Virus mem'),progress:async a=>{const m=lim(a.pop(),200,15000,2000);await prog(a.join(' ')||'Загрузка',m)},
+ beep:a=>beep(a[0],a[1]),vibrate:a=>navigator.vibrate&&navigator.vibrate(lim(a[0],10,2000,200)),
+ spin:a=>document.documentElement.style.setProperty('--k',1/lim(a[0],.2,10,1)),
+ random:(a,r)=>{const o=r.split('|');out(ph(o[Math.random()*o.length|0].trim()))},
+ scan:async()=>{for(const f of['C:/мемы/кринж.exe','C:/школа/домашка.docx','C:/Telegram/стикеры.zip','C:/физра/справка.pdf','C:/чат_класса/голосовые.mp3']){if(stop)return;out('сканирую '+f+' … '+(Math.random()>.5?'ЗАРАЖЁН 🦠':'чисто'),'d');await sleep(350)}},
+ boom:async()=>{beep(120,400);flash('#fff');await fx('shake',700)},
+ help:()=>{out('Команды:','p');for(const n of Object.keys({...BI,...CMD}))out('  '+n.padEnd(10)+(getC(n).desc||''),'d');out('Ctrl+C или «stop» — остановить скрипт','d')},
+ boot:()=>run(CFG.boot||DEF,0,{c:0}),
+ home:async()=>{await typ('Выход…');await flash('#000');location.href='index.html'},
+ run:async(a,r,d,n)=>{const c=getC(a[0]);if(!c)return out('нет команды '+a[0],'e');if(d<3){const s=ARGS;ARGS=a.slice(1);await run(c.script,d+1,n);ARGS=s}}};
+async function run(src,d,n){
+ const L=src.split('\n').map(x=>x.trim()).filter(x=>x&&x[0]!='#');
+ for(let i=0;i<L.length;i++){
+  if(stop||++n.c>800)return;
+  const[c,...a]=L[i].split(/\s+/),r=a.join(' ');
+  if(c=='repeat'){let q=1,j=i+1;for(;j<L.length;j++){const w=L[j].split(/\s+/)[0];if(w=='repeat')q++;if(w=='end'&&!--q)break}
+   const body=L.slice(i+1,j).join('\n');for(let t=lim(a[0],1,50,1);t>0&&!stop;t--)await run(body,d,n);i=j;continue}
+  await(F[c]||(()=>out('? в скрипте: '+c,'e')))(a,r,d,n);
+ }
+}
+const H=[];let hi=0;
+async function exec(line){
+ const[nm,...a]=line.trim().split(/\s+/);if(!nm)return;
+ out('virus@8A:~$ '+line,'p');H.push(line);hi=H.length;
+ const c=getC(nm);if(!c)return out('команда не найдена: '+nm+' (help)','e');
+ busy=true;stop=false;ARGS=a;try{await run(c.script,0,{c:0})}catch(e){out('ошибка: '+e.message,'e')}busy=false;
+}
+$('#in').addEventListener('keydown',e=>{
+ const i=e.target;
+ if(e.key=='Enter'){const v=i.value;i.value='';if(busy){if(v.trim()=='stop'){stop=true;out('^C','e')}else out('Идёт скрипт. Напиши stop','e')}else exec(v)}
+ else if(e.key=='ArrowUp'&&hi>0)i.value=H[--hi];
+ else if(e.key=='ArrowDown')i.value=H[++hi]||'';
+ else if(e.key=='Tab'){e.preventDefault();const m=Object.keys({...BI,...CMD}).find(n=>n.startsWith(i.value.toLowerCase()));if(m)i.value=m}
+});
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key=='c'&&busy){stop=true;out('^C','e')}});
+$('#con').addEventListener('click',e=>{if(e.target.tagName!='BUTTON'&&!getSelection().toString())$('#in').focus()});
+function chips(){$('#chips').replaceChildren(...Object.keys({...BI,...CMD}).map(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{if(busy){stop=true}else exec(n)};return b}))}
+async function load(){
+ try{const j=await fetch(DB+'/virus.json').then(r=>r.json());if(j&&j.error)throw Error(j.error);
+  CFG=(j&&j.cfg)||{};CMD={};
+  for(const x of Object.values((j&&j.cmds)||{}))if(x&&NM.test(x.name||''))CMD[x.name.toLowerCase()]={desc:String(x.desc||'').slice(0,100),script:String(x.script||'').slice(0,4000)};
+  return true}catch{return false}
+}
+/* загрузка: минимум 6 секунд, до 45 секунд, потом ошибка */
+const SP=$('#sp'),M=['Загрузка вируса…','Внедряемся в мемы…','Шифруем шутки…','Обходим здравый смысл…','Почти готово…'];
+async function boot(){
+ const t0=Date.now(),left=()=>45000-(Date.now()-t0);let i=0;
+ SP.classList.remove('err');$('#spe').hidden=true;$('#sps').textContent=M[0];
+ const tm=setInterval(()=>{$('#sps').textContent=M[++i%M.length]},1100);
+ let ok=false;
+ while(!ok&&left()>0){ok=await Promise.race([load(),sleep(left()).then(()=>false)]);if(!ok&&left()>0)await sleep(Math.min(1500,left()))}
+ const w=6000-(Date.now()-t0);if(w>0)await sleep(w);
+ clearInterval(tm);
+ if(ok){setT(CFG.title||'Virus mem');chips();SP.classList.add('out');setTimeout(()=>SP.remove(),700);await sleep(500);busy=true;stop=false;ARGS=[];await run(CFG.boot||DEF,0,{c:0});busy=false}
+ else{SP.classList.add('err');$('#sps').textContent='Не удалось загрузить вирус';$('#spe').hidden=false}
+}
+$('#spr').onclick=boot;
+$('#spc').onclick=()=>{setT('Virus mem');chips();SP.classList.add('out');setTimeout(()=>SP.remove(),700);out('Нет связи с сервером: доступны только встроенные команды.','e')};
+boot();
+</script>
+</body>
+</html>
